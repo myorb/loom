@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Guard tests
+        run: sh hooks/test.sh
+
+      - name: JSON files parse
+        run: |
+          git ls-files -z '*.json' | while IFS= read -r -d '' f; do
+            echo "checking $f"
+            python3 -m json.tool "$f" > /dev/null || exit 1
+          done
+        shell: bash
+
+      - name: Shell syntax check
+        run: |
+          git ls-files -z '*.sh' | while IFS= read -r -d '' f; do
+            echo "checking $f"
+            sh -n "$f" || exit 1
+          done
+        shell: bash
