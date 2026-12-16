@@ -1,0 +1,8 @@
+{
+  "name": "loom",
+  "version": "1.0.0",
+  "description": "A working method for building a product with Claude Code: you decide the one-way doors, frames run unattended in worktrees, git keeps the trace.",
+  "author": { "name": "Oleksandr Shalaiev" },
+  "license": "MIT",
+  "repository": "https://github.com/myorb/loom"
+}
