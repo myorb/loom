@@ -1,6 +1,7 @@
 {
   "name": "loom",
   "owner": { "name": "Oleksandr Shalaiev" },
+  "description": "The loom plugin for Claude Code, published from its own repository.",
   "plugins": [
     {
       "name": "loom",
