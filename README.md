@@ -16,6 +16,15 @@ included. No door → it does the thing and reports one line. A door → one sit
 doors weighed against their rejected alternatives, the data model, the risks and what will be
 tried against them, the plan, and what happens after. That becomes a frame file. Then it runs.
 
+## Quick start
+
+    claude plugin marketplace add https://github.com/myorb/loom.git
+    claude plugin install loom@loom
+
+Then run `claude` in an empty folder or an existing repo, and `/loom:init`.
+Needs Claude Code, git, and Python 3 on PATH (for the run guard). Install at user scope.
+Full steps: [Install](#install), [Start](#start).
+
 ## Words
 
 - **Lead** — the attended session, the one that talks to you. It triages, designs with you,
@@ -237,7 +246,7 @@ hash).
 
 The repo is the plugin and its own one-plugin marketplace, `loom`:
 
-    claude plugin marketplace add https://gitlab.plat4m.sh/rnd/krel.git
+    claude plugin marketplace add https://github.com/myorb/loom.git
     claude plugin install loom@loom
 
 From a local clone: `claude plugin marketplace add ./loom`. To work on it: `claude --plugin-dir ./loom`
